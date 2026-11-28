@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Yumi — Bouquet of Lilies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<canvas id="gl"></canvas>
+<div class="overlay">
+  <div class="dedication" id="dedication">for yumi</div>
+  <div class="note-wrap">
+    <div class="note" id="note">A flower for someone who drives me crazy more than she realizes. Even when it's annoying, I still find myself talking to you.</div>
+  </div>
+</div>
+<div class="paywall" id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywall-title" aria-describedby="paywall-message" hidden>
+  <div class="paywall-box">
+    <h2 id="paywall-title">PAY TO UNLOCK PREMIUM CONTENT</h2>
+    <p id="paywall-message">You've looked at them long enough. It's ₱100 to keep going.</p>
+    <div class="paywall-total">
+      <span>Bouquet of lilies</span>
+      <span class="leader" aria-hidden="true"></span>
+      <strong>₱100.00</strong>
+    </div>
+    <button class="paywall-unlock" id="paywall-unlock" type="button">Pay ₱100</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const popup = document.getElementById('paywall');
+    const unlock = document.getElementById('paywall-unlock');
+    const behind = document.querySelectorAll('.ambient, #gl, .overlay');
+
+    window.setTimeout(() => {
+      popup.hidden = false;
+      behind.forEach(el => { el.inert = true; });
+      unlock.focus();
+    }, 5000);
+
+    // The pay button does nothing on purpose. Escape does nothing either.
+    unlock.addEventListener('click', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') e.preventDefault();
+    });
+  })();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
